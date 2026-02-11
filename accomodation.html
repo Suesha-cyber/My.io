@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Accommodations | Hole in One Golf Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- <script src="script.js" defer></script> -->
+    <script type="text/javascript" src="script.js"></script>
+    <style>
+        /* Modern CSS Reset */
+        :root {
+            --primary: #1a3a27;
+            --primary-light: #2d5e3b;
+            --secondary: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+             padding-top: 120px; 
+            margin-top: 30px;
+
+        }
+        header {  
+            width: 1260px;   
+            margin-right: 25px;
+        }    
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* Utility Classes */
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: 8rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 4rem;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            background: linear-gradient(135deg, rgba(26, 58, 39, 0.8) 0%, rgba(26, 58, 39, 0.4) 100%), 
+                        url('image/acc.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10rem;
+            background: linear-gradient(to top, var(--light), transparent);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            color: white;
+            position: relative;
+            z-index: 2;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 0.3s;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Accommodation Grid */
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .accommodation-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeUp 0.8s ease forwards;
+        }
+        
+        .accommodation-card:nth-child(1) { animation-delay: 0.2s; }
+        .accommodation-card:nth-child(2) { animation-delay: 0.4s; }
+        .accommodation-card:nth-child(3) { animation-delay: 0.6s; }
+        
+        .accommodation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-media {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .accommodation-card:hover .card-media img {
+            transform: scale(1.05);
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .card-content {
+            padding: 2rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        
+        .card-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature {
+            background: rgba(26, 58, 39, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 58, 39, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .menu-tab {
+            padding: 12px 25px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .menu-tab.active {
+            background: #c9a95e;
+            color: #1a2a3a;
+        }
+
+        .menu-tab:hover:not(.active) {
+            background: #ddd;
+        }
+
+        .menu-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category h3 {
+            color: #c9a95e;
+            border-bottom: 2px solid #c9a95e;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-img {
+            width: 150px;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-item:hover .menu-item-img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-details {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .menu-item-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #1a2a3a;
+        }
+
+        .menu-item-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-price {
+            color: #c9a95e;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Amenities Section */
+        .amenities {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .amenities .section-title {
+            color: white;
+        }
+        
+        .amenities .section-title::after {
+            background: var(--secondary);
+        }
+        
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .amenity-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .amenity-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .amenity-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .amenity-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .amenity-description {
+            opacity: 0.8;
+            font-size: 0.9375rem;
+        }
+
+        
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .section {
+                padding: 6rem 0;
+            }
+            
+            .hero {
+                min-height: 700px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .hero {
+                min-height: 600px;
+            }
+            
+            .accommodation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero {
+                min-height: 500px;
+            }
+            
+            .card-media {
+                height: 220px;
+            }
+        }
+        .accommodation-card:nth-child(4) { animation-delay: 0.8s; }
+    .accommodation-card:nth-child(5) { animation-delay: 1.0s; }
+    .accommodation-card:nth-child(6) { animation-delay: 1.2s; }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+      <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero parallax">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Luxury Golf Retreats</h1>
+                <p class="hero-subtitle">Experience world-class accommodations with breathtaking views of our championship golf course.</p>
+                <a href="#" class="btn">Explore Suites</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Our Signature Suites</h2>
+            <p style="max-width: 700px; margin-bottom: 2rem;">Each of our accommodations is designed to provide the ultimate golf resort experience, blending luxury with the natural beauty of our surroundings.</p>
+            
+            <div class="accommodation-grid">
+                <!-- Deluxe Room -->
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac9.jpg" alt="Deluxe Room">
+                        <div class="card-badge">Most Popular</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Deluxe Fairway Suite</h3>
+                        <p class="card-description">An elegant retreat with stunning golf course views, designed for comfort and sophistication.</p>
+                        <div class="card-features">
+                            <span class="feature"> 1 King Bed + Lounge Area</span>
+                            <span class="feature">1400 sq.ft.</span>
+                            <span class="feature">Private Balcony Overlooking the Fairway</span>
+                            <span class="feature">Luxury Spa Bathroom with Rain Shower & Bathtub</span>
+                            <span class="feature">Exclusive Dining & Lounge Access</span>
+                            <span class="feature">Personal Concierge Service</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$2500<span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Executive Suite -->
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac1.jpg" alt="Executive Suite">
+                        <div class="card-badge">Premium</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Executive Golf Villa</h3>
+                        <p class="card-description">Luxurious suite with separate living area, private balcony, and premium amenities.</p>
+                        <div class="card-features">
+                            <span class="feature">1 King Bed + Lounge Area</span>
+                            <span class="feature">1400 sq.ft.</span>
+                            <span class="feature">Private Balcony Overlooking the Fairway</span>
+                            <span class="feature">Luxury Spa Bathroom with Rain Shower & Bathtub</span>
+                            <span class="feature">Exclusive Dining & Lounge Access</span>
+                            <span class="feature">Personal Concierge Service</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$2500<span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Presidential Villa -->
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac2.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Presidential Retreat</h3>
+                        <p class="card-description">Our most exclusive accommodation featuring a private terrace, butler service, and spa bathroom.</p>
+                        <div class="card-features">
+                            <span class="feature">1 King Bed + Lounge Area</span>
+                            <span class="feature">2200 sq.ft.</span>
+                            <span class="feature">Panoramic Balcony with Ocean & Golf Course Views</span>
+                            <span class="feature">Lavish Spa Bathroom with Jacuzzi Tub & Rain Shower</span>
+                            <span class="feature">Gourmet Kitchen & In-Villa Dining</span>
+                            <span class="feature">Private Infinity Pool & Outdoor Lounge</span>
+                            <span class="feature">24/7 Personal Butler & Concierge Service</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$5000 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presidential Villa -->
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac3.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Golf View Villas</h3>
+                        <p class="card-description">Experience luxury with breathtaking golf course views, a private terrace, and personalized butler service.</p>
+                        <div class="card-features">
+                            <span class="feature">2 Bedrooms</span>
+                            <span class="feature">1300 sq.ft.</span>
+                            <span class="feature">Private Terrace</span>
+                            <span class="feature">Butler Service</span>
+                            <span class="feature">Spa Bathroom</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$989 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac4.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Garden Cottages</h3>
+                        <p class="card-description">A charming retreat surrounded by lush gardens, offering tranquility and comfort with a private patio and cozy interiors.</p>
+                        <div class="card-features">
+                            <span class="feature">1 Bedrooms</span>
+                            <span class="feature">900 sq.ft.</span>
+                            <span class="feature">Private Garden Patio</span>
+                             <span class="feature">Cozy Fireplace</span>
+                             <span class="feature">Luxury Bath</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$899 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac5.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Superior Rooms</h3>
+                        <p class="card-description">A stylish and spacious room with modern amenities, designed for ultimate comfort and relaxation.</p>
+                        <div class="card-features">
+                            <span class="feature">1 King Bed / 2 Twin Beds</span>
+                            <span class="feature">500 sq.ft.</span>
+                            <span class="feature">City or Garden View</span>
+                            <span class="feature">Luxury Ensuite Bathroom</span>
+                            <span class="feature">Smart TV & Workspace</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$750 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac6.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Family Stay Suites </h3>
+                        <p class="card-description">A spacious and elegant suite designed for families, offering comfort, privacy, and luxury amenities.</p>
+                        <div class="card-features">
+                            <span class="feature">2 Bedrooms + Living Area</span>
+                            <span class="feature">1500 sq.ft.</span>
+                            <span class="feature">Private Balcony & Lounge Area</span>
+                            <span class="feature">Dining Space & Kitchenette</span>
+                            <span class="feature">2 Luxury Bathrooms</span>
+                            <span class="feature">🎮 Entertainment System & Kids' Play Area</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$1500<span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Presidential Villa -->
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac7.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Garden Pool Villas </h3>
+                        <p class="card-description">A serene retreat surrounded by lush greenery, featuring a private pool for the ultimate relaxation.</p>
+                        <div class="card-features">
+                            <span class="feature">2 Bedrooms</span>
+                            <span class="feature">1400 sq.ft.</span>
+                            <span class="feature">Private Garden & Pool</span>
+                            <span class="feature">Spa-Style Bathroom</span>
+                            <span class="feature">Outdoor Dining Area</span>
+                            <span class="feature">Personalized Butler Service</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$999 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="accommodation-card">
+                    <div class="card-media">
+                        <img src="image/ac8.jpg" alt="Presidential Villa">
+                        <div class="card-badge">Exclusive</div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">The Honeymoon Hideaway</h3>
+                        <p class="card-description">A romantic sanctuary designed for couples, offering privacy, luxury, and breathtaking views.</p>
+                        <div class="card-features">
+                            <span class="feature"> Bedrooms</span>
+                            <span class="feature">1000 sq.ft.</span>
+                            <span class="feature"> Private Balcony with Panoramic Views</span>
+                            <span class="feature">Jacuzzi & Rain Shower</span>
+                            <span class="feature">Complimentary Champagne & Chocolates</span>
+                            <span class="feature">24/7 Butler Service</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="price">$2200 <span>/ night</span></div>
+                            <a href="#" class="btn btn-outline">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="menus">
+            <h2 class="section-title">Our Menus</h2>
+            <div class="menu-container">
+                <div class="menu-tabs">
+                    <button class="menu-tab active" data-tab="dinner">Dinner</button>
+                    <button class="menu-tab" data-tab="brunch">Brunch</button>
+                    <button class="menu-tab" data-tab="drinks">Drinks</button>
+                    <button class="menu-tab" data-tab="desserts">Desserts</button>
+                </div>
+
+                <!-- Dinner Menu -->
+                <div id="dinner" class="menu-content active">
+                    <div class="menu-category">
+                        <h3>Starters</h3>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Hokkaido Scallop Crudo</div>
+                                <div class="menu-item-desc">With yuzu kosho, finger lime, and crispy shallots</div>
+                                <div class="menu-item-price">$24</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn2.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Foie Gras Torchon</div>
+                                <div class="menu-item-desc">With brioche toast, cherry compote, and pink peppercorn</div>
+                                <div class="menu-item-price">$32</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3>Mains</h3>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn3.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Dry-Aged Ribeye (32oz)</div>
+                                <div class="menu-item-desc">With bone marrow butter and truffled pommes purée</div>
+                                <div class="menu-item-price">$68</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn4.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Wild Turbot Grenobloise</div>
+                                <div class="menu-item-desc">With brown butter, capers, lemon, and parsley</div>
+                                <div class="menu-item-price">$52</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brunch Menu -->
+                <div id="brunch" class="menu-content">
+                    <div class="menu-category">
+                        <h3>Morning Specials</h3>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn5.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Lobster Benedict</div>
+                                <div class="menu-item-desc">Poached eggs, butter-poached lobster, and hollandaise on brioche</div>
+                                <div class="menu-item-price">$28</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn6.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Croissant French Toast</div>
+                                <div class="menu-item-desc">With maple mascarpone and seasonal berries</div>
+                                <div class="menu-item-price">$18</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks Menu -->
+                <div id="drinks" class="menu-content">
+                    <div class="menu-category">
+                        <h3>Cocktails</h3>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn7.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Luxe Martini</div>
+                                <div class="menu-item-desc">Hendrick's Orbium, Lillet Blanc, cucumber essence</div>
+                                <div class="menu-item-price">$18</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="menu-category">
+                        <h3>Wine Selections</h3>
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn8.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Domaine Leflaive Puligny-Montrachet</div>
+                                <div class="menu-item-desc">Burgundy, France 2014</div>
+                                <div class="menu-item-price">$28/glass | $140/bottle</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts Menu -->
+                <div id="desserts" class="menu-content">
+                    <div class="menu-category">
+                        <h3>Sweet Finales</h3>
+                        
+                        <div class="menu-item">
+                            <div class="menu-item-img" style="background-image: url('image/mn9.jpg');"></div>
+                            <div class="menu-item-details">
+                                <div class="menu-item-title">Valrhona Chocolate Soufflé</div>
+                                <div class="menu-item-desc">With crème anglaise and cocoa nib ice cream</div>
+                                <div class="menu-item-price">$16</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Amenities Section -->
+    <section class="section amenities">
+        <div class="container">
+            <h2 class="section-title">Resort Amenities</h2>
+            <p style="max-width: 700px; margin-bottom: 2rem; opacity: 0.9;">Beyond our luxurious accommodations, enjoy these exceptional amenities designed to enhance your stay.</p>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card floating" style="animation-delay: 0.1s;">
+                    <div class="amenity-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <h3 class="amenity-title">Infinity Pool</h3>
+                    <p class="amenity-description">Heated infinity pool overlooking the 18th hole with private cabanas</p>
+                </div>
+                
+                <div class="amenity-card floating" style="animation-delay: 0.3s;">
+                    <div class="amenity-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3 class="amenity-title">Spa & Wellness</h3>
+                    <p class="amenity-description">Full-service spa featuring golf recovery treatments and therapies</p>
+                </div>
+                
+                <div class="amenity-card floating" style="animation-delay: 0.5s;">
+                    <div class="amenity-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="amenity-title">Gourmet Dining</h3>
+                    <p class="amenity-description">Award-winning restaurants with farm-to-table cuisine</p>
+                </div>
+                
+                <div class="amenity-card floating" style="animation-delay: 0.7s;">
+                    <div class="amenity-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="amenity-title">Fitness Center</h3>
+                    <p class="amenity-description">24/7 access to state-of-the-art equipment with golf fitness programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            // At top of page - always show header
+            header.classList.remove('header-hidden');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+<script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.menu-tab');
+            const contents = document.querySelectorAll('.menu-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs/contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab/content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

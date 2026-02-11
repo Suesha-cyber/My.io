@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Golf Cart | Hole-in-One Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-green: #0d261c;
+            --light-green: #2a5c45;
+            --accent: #d4a762;
+            --light: #f9f9f9;
+            --dark: #222;
+            --text: #444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            margin-top: 150px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .cart-header {
+            background: var(--dark-green);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .cart-steps {
+            display: flex;
+            gap: 10px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .step.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .step-number {
+            background: rgba(255,255,255,0.2);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .step.active .step-number {
+            background: var(--accent);
+            color: var(--dark-green);
+        }
+
+        .cart-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .cart-items {
+            flex: 2;
+            min-width: 300px;
+            padding: 30px;
+        }
+
+        .cart-summary {
+            flex: 1;
+            min-width: 300px;
+            background: var(--light);
+            padding: 30px;
+            border-left: 1px solid #eee;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            color: var(--dark-green);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-category {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--light-green);
+            margin-bottom: 15px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #f0f0f0;
+            color: var(--dark-green);
+        }
+
+        .quantity-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background: none;
+            font-weight: 600;
+        }
+
+        .remove-item {
+            color: #999;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remove-item:hover {
+            color: #e74c3c;
+        }
+
+        .summary-title {
+            font-size: 1.3rem;
+            color: var(--dark-green);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-label {
+            color: #666;
+        }
+
+        .summary-value {
+            font-weight: 600;
+        }
+
+        .total-row {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 1.1rem;
+        }
+
+        .total-label {
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        .total-value {
+            color: var(--light-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: var(--dark-green);
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .checkout-btn:hover {
+            background: var(--light-green);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(42, 92, 69, 0.3);
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--light-green);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .continue-shopping:hover {
+            color: var(--dark-green);
+        }
+
+        /* Empty cart state */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+            width: 100%;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #777;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .cart-content {
+                flex-direction: column;
+            }
+            
+            .cart-summary {
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
+            
+            .cart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .cart-steps {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .step-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item {
+                flex-direction: column;
+            }
+            
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .item-actions {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .quantity-selector {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+  <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                      <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1><i class="fas fa-shopping-cart"></i> Your Golf Cart</h1>
+            <div class="cart-steps">
+                <div class="step active">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Shopping Cart</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Checkout</span>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Order Complete</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-content">
+            <!-- Cart Items Section -->
+            <div class="cart-items">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="image/sh.jpg" alt="Premium Golf Clubs">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">Premium Golf Club Set</h3>
+                        <span class="item-category">Equipment • Steel Shaft</span>
+                        <div class="item-price">$899.99</div>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="text" class="quantity-input" value="1" readonly>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <div class="remove-item">
+                                <i class="fas fa-trash"></i> Remove
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="image/sh1.jpg" alt="Golf Balls">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">Tour Performance Golf Balls (12-pack)</h3>
+                        <span class="item-category">Accessories • 3-Piece</span>
+                        <div class="item-price">$49.99</div>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="text" class="quantity-input" value="2" readonly>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <div class="remove-item">
+                                <i class="fas fa-trash"></i> Remove
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cart Item 3 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="image/sh2.jpg" alt="Golf Glove">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">Premium Leather Golf Glove</h3>
+                        <span class="item-category">Apparel • Right Hand</span>
+                        <div class="item-price">$24.99</div>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn minus">-</button>
+                                <input type="text" class="quantity-input" value="1" readonly>
+                                <button class="quantity-btn plus">+</button>
+                            </div>
+                            <div class="remove-item">
+                                <i class="fas fa-trash"></i> Remove
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary Section -->
+            <div class="cart-summary">
+                <h2 class="summary-title">Order Summary</h2>
+                
+                <div class="summary-row">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-value">$974.97</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">Shipping</span>
+                    <span class="summary-value">$15.00</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">Tax</span>
+                    <span class="summary-value">$78.00</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label">Discount</span>
+                    <span class="summary-value">-$50.00</span>
+                </div>
+                
+                <div class="summary-row total-row">
+                    <span class="total-label">Total</span>
+                    <span class="total-value">$1,017.97</span>
+                </div>
+                
+                <a href="#" class="checkout-btn">Proceed to Checkout</a>
+                
+                <a href="#" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+            <div class="footer">
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <a href="#">Gift Cards</a>
+                    <a href="#">Find a Store</a>
+                    <a href="#">Membership</a>
+                    <a href="#">Site Feedback</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <a href="#">Get Help</a>
+                    <a href="#">Order Status</a>
+                    <a href="#">Shipping & Delivery</a>
+                    <a href="#">Returns</a>
+                    <a href="#">Payment Options</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Investors</a>
+                    <a href="#">Sustainability</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Promotions</h3>
+                    <a href="#">Student</a>
+                    <a href="#">Military</a>
+                    <a href="#">Teachers</a>
+                    <a href="#">Birthday Discounts</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+            </div>
+        </footer>
+    </div>
+    <script type="text/javascript">
+    // Header scroll hide/show functionality
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        const scrollThreshold = 100;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;        
+            if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+                header.classList.add('header-hidden');
+            } else if (currentScroll < lastScroll) {
+                header.classList.remove('header-hidden');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>

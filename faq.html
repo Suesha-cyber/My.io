@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hole-in-One Resort | FAQs</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Luxury Resort Style */
+        :root {
+            --navy: #0a2342;
+            --green: #2ca58d;
+            --sand: #f5e6ca;
+            --light: #f7f7f7;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background: white;
+        }
+        header {  
+            width: 1260px;
+            margin-right: 25px;
+        }    
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .faq-hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('image/fa.jpg') center/cover;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            margin-top: 145px;
+        }
+
+        .faq-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .faq-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* FAQ Section - Inspired by premium resorts */
+        .faq-section {
+            padding: 0 0 80px;
+        }
+
+        .faq-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .faq-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        .faq-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 25px 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding-right: 20px;
+        }
+
+        .faq-question h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--navy);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: var(--green);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-right: 40px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 20px;
+        }
+
+        .faq-answer p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+            color: var(--navy);
+        }
+
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 280px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        .contact-card p {
+            margin-bottom: 20px;
+        }
+
+        .contact-link {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .faq-hero {
+                padding: 80px 0;
+            }
+            
+            .faq-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .faq-question h3 {
+                font-size: 1.1rem;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-hero {
+                padding: 60px 0;
+            }
+            
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-hero p {
+                font-size: 1rem;
+            }
+            
+            .faq-item {
+                padding: 20px 0;
+            }
+            
+            .faq-answer {
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+    <!-- FAQ Hero -->
+    <section class="faq-hero">
+        <div class="container">
+            <h1>Guest Information Center</h1>
+            <p>Find answers to common questions about your stay at our luxury golf resort</p>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-categories">
+                <button class="category-btn active">All Questions</button>
+                <button class="category-btn">Golf</button>
+                <button class="category-btn">Accommodations</button>
+                <button class="category-btn">Dining</button>
+                <button class="category-btn">Spa & Wellness</button>
+                <button class="category-btn">Reservations</button>
+                <button class="category-btn">Transportation</button>
+            </div>
+
+            <div class="faq-container">
+                <!-- Golf FAQs -->
+                <div class="faq-item" data-category="golf">
+                    <div class="faq-question">
+                        <h3>What are your golf course operating hours?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our championship course is open daily from sunrise to sunset. The pro shop opens at 6:30 AM and the driving range at 6:00 AM. Twilight rates are available after 3:00 PM during peak season.</p>
+                        <p>During winter months, hours may be adjusted based on weather conditions and daylight availability.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="golf">
+                    <div class="faq-question">
+                        <h3>Do I need a handicap to play the championship course?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While we don't require an official handicap, we do recommend that players be comfortable with pace of play (4 hours or less for 18 holes). Beginners may enjoy our 9-hole executive course or extensive practice facilities.</p>
+                    </div>
+                </div>
+
+                <!-- Accommodations FAQs -->
+                <div class="faq-item" data-category="accommodations">
+                    <div class="faq-question">
+                        <h3>What time are check-in and check-out?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Check-in time is 4:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available upon request, depending on availability.</p>
+                        <p>We're happy to store your luggage if you arrive early or wish to enjoy the resort after check-out.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="accommodations">
+                    <div class="faq-question">
+                        <h3>Do you have accessible rooms?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer ADA-compliant rooms with roll-in showers, visual alarms, and other accessibility features. Please notify us of any special requirements when making your reservation.</p>
+                    </div>
+                </div>
+
+                <!-- Dining FAQs -->
+                <div class="faq-item" data-category="dining">
+                    <div class="faq-question">
+                        <h3>What are the dining options at the resort?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer four distinct dining experiences:</p>
+                        <ul style="margin-left: 20px; margin-bottom: 15px;">
+                            <li>The Fairway - Fine dining with panoramic course views</li>
+                            <li>Clubhouse Grill - Casual all-day dining</li>
+                            <li>19th Hole - Lounge with craft cocktails</li>
+                            <li>Poolside Café - Light fare and refreshments</li>
+                        </ul>
+                        <p>Reservations are recommended for The Fairway.</p>
+                    </div>
+                </div>
+
+                <!-- Spa FAQs -->
+                <div class="faq-item" data-category="spa">
+                    <div class="faq-question">
+                        <h3>How far in advance should I book spa treatments?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We recommend booking spa appointments at least 2 weeks in advance, especially for weekends and peak seasons. Last-minute availability may be possible - please contact our spa concierge.</p>
+                    </div>
+                </div>
+
+                <!-- Reservation FAQs -->
+                <div class="faq-item" data-category="reservations">
+                    <div class="faq-question">
+                        <h3>What is your cancellation policy?</h3>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Room reservations may be cancelled without penalty up to 72 hours prior to arrival. Golf tee times require 24-hour notice for cancellation. Spa services require 12-hour notice.</p>
+                        <p>Special packages and peak season dates may have different cancellation policies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>Still Have Questions?</h2>
+            <p>Our concierge team is available to assist you with any additional inquiries.</p>
+            
+            <div class="contact-options">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>By Phone</h3>
+                    <p>Speak directly with our guest services team</p>
+                    <a href="tel:+18005551234" class="contact-link">(800) 555-1234</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>By Email</h3>
+                    <p>Send us your questions anytime</p>
+                    <a href="mailto:info@holeinoneresort.com" class="contact-link">info@resort.com</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Live Chat</h3>
+                    <p>Instant assistance during business hours</p>
+                    <a href="#" class="contact-link">Start Chat</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+<script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            
+            // Toggle FAQ items
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Filter by category
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const category = btn.textContent.toLowerCase();
+                    
+                    // Show/hide FAQs
+                    faqItems.forEach(item => {
+                        if (category === 'all questions') {
+                            item.style.display = 'block';
+                        } else {
+                            const itemCategory = item.getAttribute('data-category');
+                            if (itemCategory && itemCategory === category) {
+                                item.style.display = 'block';
+                            } else {
+                                item.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

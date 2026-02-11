@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Shop | Hole in One Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        :root {
+            --dark-green: #0d3b21;
+            --medium-green: #2a8a5c;
+            --light-green: #e8f5e9;
+            --gold: #d4af37;
+            --black: #212121;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            background-color: var(--white);
+            margin: 0;
+            padding: 0;
+        }
+        header {  
+            width: 1192px;
+            margin-right: 25px;
+        } 
+
+        /* Hero Section */
+        .proshop-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('image/ps1.jpg') center/cover no-repeat;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+            margin-top: 140px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Main Content Container */
+        .proshop-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        /* Category Cards */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        /* Enhanced Expandable Product Cards */
+        .expandable-showcase {
+            margin: 3rem 0;
+
+        }
+        
+        .expand {
+            display: flex;
+            gap: 20px;
+            max-width: 1250px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .expandable-card {
+            flex: 1;
+            height: 440px;
+            min-width: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .expandable-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease-in-out;
+        }
+        
+        .expandable-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-in-out;
+            height: 65%;
+            display: flex;
+            flex-direction: column;
+            border-top: 3px solid var(--gold);
+        }
+        
+        .expandable-card:hover {
+            flex: 2.5;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .expandable-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+        
+        .expandable-card:hover .expandable-content {
+            transform: translateY(0);
+        }
+        
+        .expandable-title {
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+        
+        .expandable-category {
+            display: block;
+            color: var(--medium-green);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .expandable-description {
+            font-size: 0.95rem;
+            color: #555;
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+        }
+        
+        .expandable-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 20px;
+        }
+        
+        .expandable-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+        
+        .expandable-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+        
+        .expandable-btn-primary {
+            background-color: var(--dark-green);
+            color: white;
+            flex: 2;
+        }
+        
+        .expandable-btn-primary:hover {
+            background-color: var(--medium-green);
+            transform: translateY(-2px);
+        }
+        
+        .expandable-btn-secondary {
+            background-color: var(--gray);
+            color: var(--black);
+            border: 1px solid #ddd;
+            flex: 1;
+        }
+        
+        .expandable-btn-secondary:hover {
+            background-color: #e8e8e8;
+            transform: translateY(-2px);
+        }
+        
+        .expandable-specs {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+        
+        .expandable-spec {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+        
+        .expandable-spec:before {
+            content: "★";
+            color: var(--gold);
+        }
+
+        /* Standard Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-color: #f9f9f9;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-brand {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin: 1rem 0;
+        }
+
+        .product-cta {
+            display: inline-block;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .product-cta:hover {
+            background: var(--medium-green);
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--light-green);
+            padding: 4rem 2rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .proshop-hero {
+                height: 300px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .expand {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .expandable-card {
+                width: 100%;
+                height: 350px;
+                margin-bottom: 20px;
+            }
+            
+            .expandable-card:hover {
+                flex: 1 1 auto;
+            }
+            
+            .expandable-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+ <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="proshop-hero">
+        <div class="hero-content">
+            <h1>Pro Shop</h1>
+            <p>Premium golf equipment and apparel from top brands</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="proshop-container">
+        <!-- Categories -->
+        <h2 class="section-title">Shop Categories</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">🏌️</div>
+                <h3 class="category-title">Golf Clubs</h3>
+                <p>Drivers, irons, wedges, putters and complete sets</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">👕</div>
+                <h3 class="category-title">Apparel</h3>
+                <p>Performance polos, pants, outerwear and accessories</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">⛳</div>
+                <h3 class="category-title">Accessories</h3>
+                <p>Bags, gloves, shoes, balls and golf essentials</p>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon">🎁</div>
+                <h3 class="category-title">Golf Gifts</h3>
+                <p>Unique gifts and memorabilia for golfers</p>
+            </div>
+        </div>
+
+        <!-- Premium Products - Expandable Cards -->
+        <div class="expandable-showcase">
+            <h2 class="section-title">Featured Equipment</h2>
+            <div class="expand">
+                <!-- Driver -->
+                <div class="expandable-card">
+                    <img src="image/ps2.jpg" alt="Premium Golf Driver">
+                    <div class="expandable-content">
+                        <span class="expandable-category">Drivers</span>
+                        <h3 class="expandable-title">TaylorMade Stealth Driver</h3>
+                        <p class="expandable-description">Our most advanced driver featuring carbon fiber crown and adjustable weighting for optimal launch conditions.</p>
+                        <div class="expandable-specs">
+                            <div class="expandable-spec">9.5-12° Loft</div>
+                            <div class="expandable-spec">460cc Head</div>
+                            <div class="expandable-spec">Carbon Fiber</div>
+                        </div>
+                        <div class="expandable-price">$599.99</div>
+                        <div class="expandable-actions">
+                            <a href="cart.html"><button class="expandable-btn expandable-btn-primary">Add to Cart</button></a>
+                            <button class="expandable-btn expandable-btn-secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Irons -->
+                <div class="expandable-card">
+                    <img src="image/ps3.jpg" alt="Premium Iron Set">
+                    <div class="expandable-content">
+                        <span class="expandable-category">Iron Sets</span>
+                        <h3 class="expandable-title">Titleist T-Series Irons</h3>
+                        <p class="expandable-description">Precision forged irons with tungsten weighting for exceptional feel and distance control.</p>
+                        <div class="expandable-specs">
+                            <div class="expandable-spec">4-PW Set</div>
+                            <div class="expandable-spec">Steel Shaft</div>
+                            <div class="expandable-spec">Forged Face</div>
+                        </div>
+                        <div class="expandable-price">$1,199.99</div>
+                        <div class="expandable-actions">
+                            <a href="cart.html"><button class="expandable-btn expandable-btn-primary">Add to Cart</button></a>
+                            <button class="expandable-btn expandable-btn-secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Putter -->
+                <div class="expandable-card">
+                    <img src="image/ps4.jpg" alt="Tour Putter">
+                    <div class="expandable-content">
+                        <span class="expandable-category">Putters</span>
+                        <h3 class="expandable-title">Scotty Cameron Special</h3>
+                        <p class="expandable-description">Classic blade design with milled face for consistent roll and premium feel.</p>
+                        <div class="expandable-specs">
+                            <div class="expandable-spec">35" Length</div>
+                            <div class="expandable-spec">340g Head</div>
+                            <div class="expandable-spec">Milled Face</div>
+                        </div>
+                        <div class="expandable-price">$429.99</div>
+                        <div class="expandable-actions">
+                            <a href="cart.html"><button class="expandable-btn expandable-btn-primary">Add to Cart</button></a>
+                            <button class="expandable-btn expandable-btn-secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Golf Bag -->
+                <div class="expandable-card">
+                    <img src="image/ps5.jpg" alt="Golf Stand Bag">
+                    <div class="expandable-content">
+                        <span class="expandable-category">Accessories</span>
+                        <h3 class="expandable-title">Pro Staff Stand Bag</h3>
+                        <p class="expandable-description">Lightweight stand bag with 14-way divider and waterproof valuables pocket.</p>
+                        <div class="expandable-specs">
+                            <div class="expandable-spec">4.5 lbs</div>
+                            <div class="expandable-spec">7 Pockets</div>
+                            <div class="expandable-spec">Waterproof</div>
+                        </div>
+                        <div class="expandable-price">$249.99</div>
+                        <div class="expandable-actions">
+                            <a href="cart.html"><button class="expandable-btn expandable-btn-primary">Add to Cart</button></a>
+                            <button class="expandable-btn expandable-btn-secondary">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Standard Product Grid -->
+        <h2 class="section-title">Featured Apparel</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps6.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Nike Dri-FIT Polo</h3>
+                    <p class="product-brand">Nike Golf</p>
+                    <p class="product-price">$79.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps7.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">FootJoy Performance Polo</h3>
+                    <p class="product-brand">FootJoy</p>
+                    <p class="product-price">$89.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps8.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Under Armour Storm Jacket</h3>
+                    <p class="product-brand">Under Armour</p>
+                    <p class="product-price">$129.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps9.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">rain gear</h3>
+                    <p class="product-brand">Foxelli</p>
+                    <p class="product-price">$288.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps10.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Outwear</h3>
+                    <p class="product-brand">Puma</p>
+                    <p class="product-price">$275.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('image/ps11.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Puma Golf Shorts</h3>
+                    <p class="product-brand">Puma</p>
+                    <p class="product-price">$199.99</p>
+                    <a href="pro shop.html" class="product-cta">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="services-section">
+            <h2 class="section-title">Pro Shop Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3 class="service-title">Club Fitting</h3>
+                    <p class="service-price">$150 (credited toward purchase)</p>
+                    <p>Professional club fitting using TrackMan technology to optimize your equipment for your swing.</p>
+                    <a href="book.html" class="product-cta" style="margin-top: 1rem; display: inline-block;">Book Appointment</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3 class="service-title">Club Repair</h3>
+                    <p class="service-price">Starting at $15</p>
+                    <p>Expert club repairs including regripping, shaft replacement, and loft/lie adjustments.</p>
+                    <a href="pro shop.html.html" class="product-cta" style="margin-top: 1rem; display: inline-block;">Learn More</a>
+                </div>
+                
+                <div class="service-card">
+                    <h3 class="service-title">Gift Cards</h3>
+                    <p class="service-price">Any amount</p>
+                    <p>The perfect gift for any golfer, redeemable for merchandise, services, or green fees.</p>
+                    <a href="cart.html.html" class="product-cta" style="margin-top: 1rem; display: inline-block;">Purchase Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+    
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+    </script>
+
+</body>
+</html>

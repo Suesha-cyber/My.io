@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Golf Events | Hole-in-One Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* ===== NIKE-INSPIRED LUXURY STYLES ===== */
+        :root {
+            --black: #111111;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --accent: #FF6B00; /* Nike-style vibrant orange */
+            --green: #1a3a32;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== VIDEO HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            margin-top: 150px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            color: var(--white);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+        }
+
+        /* ===== EVENTS GRID ===== */
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            margin: 1.5rem auto 0;
+        }
+
+        .events-section {
+            padding: 6rem 0;
+            background: var(--white);
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .event-card:hover .event-img img {
+            transform: scale(1.1);
+        }
+
+        .event-content {
+            padding: 2rem;
+        }
+
+        .event-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .event-content p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .event-link {
+            color: var(--black);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .event-link:hover {
+            color: var(--accent);
+        }
+
+        .event-link:after {
+            content: '→';
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+
+        .event-link:hover:after {
+            transform: translateX(5px);
+        }
+
+        /* ===== FAST LOADING LUXURY AMENITIES ===== */
+        .amenities {
+            padding: 6rem 0;
+            background: var(--gray);
+        }
+
+        .amenity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .amenity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .amenity-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .amenity-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== IMAGE GALLERY WITH ARROWS ===== */
+        .gallery-section {
+            padding: 6rem 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .gallery-slider {
+            display: flex;
+            overflow: hidden;
+            height: 500px;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            transition: var(--transition);
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .gallery-btn {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--black);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-btn:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+        .dining-section {
+  font-family: 'Open Sans', sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.menu-category {
+  margin-bottom: 40px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+}
+
+.menu-category h3 {
+  color: #c36;
+  font-size: 1.5em;
+  margin-bottom: 5px;
+}
+
+.category-description {
+  color: #666;
+  font-style: italic;
+  margin-top: 0;
+}
+
+.menu-item {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.item-name {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.item-price {
+  font-weight: bold;
+  color: #c36;
+}
+
+.item-description {
+  color: #555;
+  margin: 8px 0;
+}
+
+.item-notes {
+  color: #888;
+  font-size: 0.9em;
+  margin: 5px 0 0;
+}
+
+.veg-icon, .gf-icon {
+  font-size: 0.8em;
+  margin-left: 5px;
+}
+
+.dietary-key {
+  background: #f0f0f0;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.9em;
+}
+.container1 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 150px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .location-badge {
+            display: inline-block;
+            background: #ff0000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        /* Offers Section */
+        .offers-section, .events-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #046a38;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #ff8f00; /* Portuguese orange */
+            margin: 10px auto;
+        }
+        
+        .offers-grid, .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .offer-card, .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .offer-card:hover, .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .offer-image, .event-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .offer-content, .event-content {
+            padding: 20px;
+        }
+        
+        .offer-title, .event-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #046a38;
+        }
+        
+        .offer-description, .event-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .offer-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0038a8; /* Portuguese blue */
+            margin-bottom: 15px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-left: 5px;
+        }
+        
+        .offer-expiry, .event-date {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #046a38;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: #034d28;
+        }
+        
+        .event-location {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .event-location i {
+            margin-right: 8px;
+            color: #046a38;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #ff8f00;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .portugal-flag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 25px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .offers-grid, .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 6rem 0;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section .section-title {
+            color: var(--white);
+        }
+
+        .cta-section .section-title:after {
+            background: var(--accent);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .cta-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ADJUSTMENTS ===== */
+        @media (max-width: 992px) {
+            .hero {
+                min-height: 700px;
+            }
+            
+            .gallery-slider {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 600px;
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .event-grid, .amenity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-slider {
+                height: 350px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button, .cta-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .gallery-slider {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== VIDEO HERO SECTION ===== -->
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="image/video.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+        <div class="container">
+            <div class="hero-content">
+                <h1>CORPORATE GOLF EVENTS</h1>
+                <p>Where business meets championship golf in an exclusive resort setting</p>
+                <a href="#contact" class="cta-button">Plan Your Event</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EVENTS SECTION ===== -->
+    <section class="events-section" id="events">
+        <div class="container">
+            <h2 class="section-title">Premium Packages</h2>
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="image/ev.jpg" alt="Corporate Tournament" loading="lazy">
+                    </div>
+                    <div class="event-content">
+                        <h3>Executive Tournaments</h3>
+                        <p>Full-service tournament management on our championship courses with professional scoring.</p>
+                        <a href="#contact" class="event-link">Customize your event</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="image/ev1.jpg" alt="Team Retreat" loading="lazy">
+                    </div>
+                    <div class="event-content">
+                        <h3>Luxury Retreats</h3>
+                        <p>Combine business strategy with golf in our private villas with meeting spaces.</p>
+                        <a href="#contact" class="event-link">Plan your retreat</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-img">
+                        <img src="image/ev2.jpg" alt="Client Entertainment" loading="lazy">
+                    </div>
+                    <div class="event-content">
+                        <h3>VIP Experiences</h3>
+                        <p>Helicopter transfers, private coaching, and gourmet dining for your most important clients.</p>
+                        <a href="#contact" class="event-link">Create VIP package</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAST LOADING AMENITIES ===== -->
+    <section class="amenities">
+        <div class="container">
+            <h2 class="section-title">Resort Features</h2>
+            <div class="amenity-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">⛳</div>
+                    <h3>3 Championship Courses</h3>
+                    <p>Including our famous Sea View course</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🏨</div>
+                    <h3>Luxury Villas</h3>
+                    <p>Private accommodations with butler service</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🍽️</div>
+                    <h3>Gourmet Dining</h3>
+                    <p>Michelin-starred chefs for your events</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="amenity-icon">🚁</div>
+                    <h3>Helicopter Transfers</h3>
+                    <p>VIP airport pickup available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dining-section">
+  <h2>Dining Options</h2>
+  
+  <!-- Breakfast Section -->
+  <div class="menu-category">
+    <h3>Breakfast</h3>
+    <p class="category-description">Served daily from 7:00 AM to 11:00 AM</p>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Classic American Breakfast <span class="veg-icon">🌱</span></h4>
+        <span class="item-price">$12.99</span>
+      </div>
+      <p class="item-description">Two eggs any style, bacon or sausage, home fries, and toast</p>
+      <p class="item-notes">Substitute gluten-free toast available</p>
+    </div>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Avocado Toast</h4>
+        <span class="item-price">$10.50</span>
+      </div>
+      <p class="item-description">Sourdough bread with smashed avocado, cherry tomatoes, feta cheese, and balsamic glaze</p>
+      <p class="item-notes">Vegetarian option available</p>
+    </div>
+  </div>
+  
+  <!-- Lunch Section -->
+  <div class="menu-category">
+    <h3>Lunch</h3>
+    <p class="category-description">Served from 11:30 AM to 3:00 PM</p>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Grilled Chicken Sandwich</h4>
+        <span class="item-price">$14.99</span>
+      </div>
+      <p class="item-description">Juicy grilled chicken with lettuce, tomato, onion, and our signature sauce on a brioche bun</p>
+      <p class="item-notes">Comes with choice of fries or salad</p>
+    </div>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Quinoa Power Bowl <span class="veg-icon">🌱</span> <span class="gf-icon">GF</span></h4>
+        <span class="item-price">$13.50</span>
+      </div>
+      <p class="item-description">Quinoa base with roasted vegetables, chickpeas, avocado, and tahini dressing</p>
+    </div>
+  </div>
+  
+  <!-- Dinner Section -->
+  <div class="menu-category">
+    <h3>Dinner</h3>
+    <p class="category-description">Served from 5:00 PM to 10:00 PM</p>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Filet Mignon (8oz)</h4>
+        <span class="item-price">$32.99</span>
+      </div>
+      <p class="item-description">Premium cut beef with roasted garlic mashed potatoes and seasonal vegetables</p>
+      <p class="item-notes">Add shrimp (+$8) or lobster (+$12)</p>
+    </div>
+    
+    <div class="menu-item">
+      <div class="item-header">
+        <h4 class="item-name">Mushroom Risotto <span class="veg-icon">🌱</span></h4>
+        <span class="item-price">$18.99</span>
+      </div>
+      <p class="item-description">Creamy arborio rice with wild mushrooms, white wine, and parmesan</p>
+    </div>
+  </div>
+  
+  <!-- Key -->
+  <div class="dietary-key">
+    <p><span class="veg-icon">🌱</span> = Vegetarian</p>
+    <p><span class="gf-icon">GF</span> = Gluten Free</p>
+  </div>
+</section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Elevate Your Event?</h2>
+            <p>Our dedicated events team will design a custom experience for your group.</p>
+            <div class="cta-buttons">
+                <a href="tel:+18005551234" class="cta-button">Call Our Team</a>
+                <a href="mailto:events@holeinonegolf.com" class="cta-button cta-secondary">Request Proposal</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container1">
+        <section class="offers-section">
+            <h2 class="section-title">Exclusive Golf Packages</h2>
+            <div class="offers-grid">
+                <!-- Offer 1 -->
+                <div class="offer-card">
+                    <img src="image/sp.jpg" alt="Twilight Golf" class="offer-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Algarve Twilight Special</h3>
+                        <p class="offer-description">Enjoy our championship course during magical Algarve sunsets. Includes cart rental and welcome drink.</p>
+                        <div class="offer-price">
+                            €65 <span class="original-price">€95</span>
+                        </div>
+                        <p class="offer-expiry">Valid after 4pm daily (April-October)</p>
+                        <div>
+                            <span class="tag">18 Holes</span>
+                            <span class="tag">Ocean Views</span>
+                        </div>
+                        <a href="#" class="btn">Book Tee Time</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 2 -->
+                <div class="offer-card">
+                    <img src="image/sp4.jpg" alt="Stay & Play" class="offer-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Portuguese Golf Escape</h3>
+                        <p class="offer-description">3 nights in our luxury resort with daily golf, breakfast, and one traditional Portuguese dinner.</p>
+                        <div class="offer-price">
+                            €599 <span class="original-price">€799</span>
+                        </div>
+                        <p class="offer-expiry">Available until December 2023</p>
+                        <div>
+                            <span class="tag">All Inclusive</span>
+                            <span class="tag">Spa Credit</span>
+                        </div>
+                        <a href="#" class="btn">Book Package</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 3 -->
+                <div class="offer-card">
+                    <img src="image/sp2.jpg" alt="Junior Golf" class="offer-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Family Golf Week</h3>
+                        <p class="offer-description">Special package for families with junior golf clinics, family scramble tournament, and kids activities.</p>
+                        <div class="offer-price">
+                            €899 <span class="original-price">€1299</span>
+                        </div>
+                        <p class="offer-expiry">Summer months only</p>
+                        <div>
+                            <span class="tag">Kids Program</span>
+                            <span class="tag">Family Fun</span>
+                        </div>
+                        <a href="#" class="btn">Reserve Now</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 4 -->
+                <div class="offer-card">
+                    <img src="image/sp5.jpg" alt="Golf Lessons" class="offer-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Pro Clinic Series</h3>
+                        <p class="offer-description">3-day intensive clinic with our PGA professionals, video analysis, and course strategy sessions.</p>
+                        <div class="offer-price">
+                            €299 <span class="original-price">€450</span>
+                        </div>
+                        <p class="offer-expiry">Monthly sessions available</p>
+                        <div>
+                            <span class="tag">Video Analysis</span>
+                            <span class="tag">Small Groups</span>
+                        </div>
+                        <a href="#" class="btn">Join Clinic</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 5 -->
+                <div class="offer-card">
+                    <img src="image/sp3.jpg" alt="Corporate Golf" class="offer-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Corporate Golf Day</h3>
+                        <p class="offer-description">Custom packages for business groups including tournament setup, catering, and meeting spaces.</p>
+                        <div class="offer-price">
+                            From €150/pp
+                        </div>
+                        <p class="offer-expiry">Available year-round</p>
+                        <div>
+                            <span class="tag">Team Building</span>
+                            <span class="tag">Customizable</span>
+                        </div>
+                        <a href="#" class="btn">Request Quote</a>
+                    </div>
+                </div>
+                
+                <!-- Offer 6 -->
+                <div class="offer-card">
+                    <img src="image/sp6.jpg" alt="Winter Golf" class="offer-image">
+                    <img src="image/sp1.jpg.svg" alt="Portugal" class="portugal-flag">
+                    <div class="offer-content">
+                        <h3 class="offer-title">Winter Sun Special</h3>
+                        <p class="offer-description">Escape the cold with our winter package - 7 nights accommodation and 5 rounds of golf.</p>
+                        <div class="offer-price">
+                            €899 <span class="original-price">€1299</span>
+                        </div>
+                        <p class="offer-expiry">November-March</p>
+                        <div>
+                            <span class="tag">Winter Escape</span>
+                            <span class="tag">Sun Guarantee</span>
+                        </div>
+                        <a href="#" class="btn">Book Winter Stay</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="events-section">
+            <h2 class="section-title">Upcoming Golf Events in Algarve</h2>
+            <div class="events-grid">
+                <!-- Event 1 -->
+                <div class="event-card">
+                    <img src="image/sp7.jpg" alt="Charity Tournament" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Algarve Charity Open</h3>
+                        <p class="event-description">Annual tournament supporting local Portuguese charities. Four-person scramble with prizes from local sponsors.</p>
+                        <p class="event-date">June 24, 2023 | 8:00 AM Shotgun Start</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Oceanview Championship Course</span>
+                        </div>
+                        <div>
+                            <span class="tag">Fundraiser</span>
+                            <span class="tag">Gala Dinner</span>
+                        </div>
+                        <a href="#" class="btn">Register Team</a>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="event-card">
+                    <img src="image/sp8.jpg" alt="Ladies Day" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Portuguese Ladies Open Day</h3>
+                        <p class="event-description">Monthly event featuring clinics with LPGA pros, 9-hole scramble, and wine tasting from local Algarve vineyards.</p>
+                        <p class="event-date">Every 2nd Wednesday | 10:00 AM</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Cliffside Executive Course</span>
+                        </div>
+                        <div>
+                            <span class="tag">Wine Tasting</span>
+                            <span class="tag">All Levels</span>
+                        </div>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="event-card">
+                    <img src="image/sp9.jpg" alt="Pro-Am" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Algarve Pro-Am Challenge</h3>
+                        <p class="event-description">Play alongside European Tour professionals in this exclusive 2-day event. Includes gala dinner with Portuguese cuisine.</p>
+                        <p class="event-date">September 8-9, 2023</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Championship & Cliffside Courses</span>
+                        </div>
+                        <div>
+                            <span class="tag">VIP Event</span>
+                            <span class="tag">Limited Spots</span>
+                        </div>
+                        <a href="#" class="btn">Reserve Spot</a>
+                    </div>
+                </div>
+                
+                <!-- Event 4 -->
+                <div class="event-card">
+                    <img src="image/sp10.jpg" alt="Senior Tournament" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Algarve Senior Open</h3>
+                        <p class="event-description">Annual tournament for golfers 50+. Two-day stroke play competition with age group divisions.</p>
+                        <p class="event-date">October 12-13, 2023</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Championship Course</span>
+                        </div>
+                        <div>
+                            <span class="tag">Age Groups</span>
+                            <span class="tag">Lunch Included</span>
+                        </div>
+                        <a href="#" class="btn">Register Now</a>
+                    </div>
+                </div>
+                
+                <!-- Event 5 -->
+                <div class="event-card">
+                    <img src="image/sp11.jpg" alt="New Year" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Portuguese New Year Golf Classic</h3>
+                        <p class="event-description">Celebrate the new year with our annual tournament followed by traditional Portuguese New Year's Eve dinner.</p>
+                        <p class="event-date">December 30-31, 2023</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>All Courses</span>
+                        </div>
+                        <div>
+                            <span class="tag">Holiday Event</span>
+                            <span class="tag">Gourmet Dinner</span>
+                        </div>
+                        <a href="#" class="btn">Join Celebration</a>
+                    </div>
+                </div>
+                
+                <!-- Event 6 -->
+                <div class="event-card">
+                    <img src="image/sp12.jpg" alt="Golf School" class="event-image">
+                    <img src="image/sp1.jpg" alt="Portugal" class="portugal-flag">
+                    <div class="event-content">
+                        <h3 class="event-title">Algarve Golf Festival</h3>
+                        <p class="event-description">Week-long celebration of golf with daily tournaments, clinics, equipment demos, and Portuguese cultural events.</p>
+                        <p class="event-date">May 15-21, 2024</p>
+                        <div class="event-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Resort Wide</span>
+                        </div>
+                        <div>
+                            <span class="tag">Festival</span>
+                            <span class="tag">Cultural Events</span>
+                        </div>
+                        <a href="#" class="btn">View Schedule</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll <= 0) {
+            // At top of page - always show header
+            header.classList.remove('header-hidden');
+            return;
+        }
+        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+    <script>
+        // Simple gallery slider functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const slider = document.querySelector('.gallery-slider');
+            const slides = document.querySelectorAll('.gallery-slide');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            let currentIndex = 0;
+            const slideCount = slides.length;
+
+            function goToSlide(index) {
+                if (index < 0) {
+                    index = slideCount - 1;
+                } else if (index >= slideCount) {
+                    index = 0;
+                }
+                
+                slider.style.transform = `translateX(-${index * 100}%)`;
+                currentIndex = index;
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            // Auto-rotate slides every 5 seconds
+            setInterval(() => goToSlide(currentIndex + 1), 5000);
+            
+            // Preload video for smoother playback
+            const video = document.querySelector('.hero-video');
+            video.preload = "auto";
+            video.playsInline = true;
+            video.muted = true;
+        });
+    </script>
+</body>
+</html>

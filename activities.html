@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOLE IN ONE | Golf Activities</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* Brand Styles */
+        :root {
+            --brand-black: #111111;
+            --brand-white: #ffffff;
+            --brand-gray: #f5f5f5;
+            --brand-light-gray: #e5e5e5;
+            --brand-dark-gray: #757575;
+            --brand-orange: #ff6b00;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: var(--brand-black);
+            background-color: var(--brand-white);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        p {
+            font-weight: 300;
+        }
+        
+        /* Hero Section with Video */
+        .hero {
+            height: 90vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            margin-top: 140px;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 3;
+        }
+        
+        .hero h1 {
+            font-size: 5.5rem;
+            color: var(--brand-white);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--brand-white);
+            margin-bottom: 2.5rem;
+            max-width: 80%;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 5%;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--brand-orange);
+        }
+        
+        /* Activities Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        /* Activity Cards */
+        .card {
+            background: var(--brand-white);
+            border: 1px solid var(--brand-light-gray);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: var(--brand-dark-gray);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        
+        /* Meta Info */
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--brand-dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--brand-black);
+            color: var(--brand-white);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--brand-orange);
+            transform: translateY(-2px);
+        }
+        
+        /* Highlight Banner */
+        .highlight {
+            background: var(--brand-black);
+            color: var(--brand-white);
+            padding: 100px 5%;
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .highlight h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight p {
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            font-size: 1.2rem;
+        }
+        
+        .highlight-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--brand-white);
+            color: var(--brand-black);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight-btn:hover {
+            background: var(--brand-orange);
+            color: var(--brand-white);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title, .highlight h2 {
+                font-size: 2.2rem;
+            }
+            
+            /* Fallback for mobile */
+            .hero-video {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                   <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero with Video Background -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="image/bgac.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Train Like A Pro</h1>
+            <p>World-class golf facilities and coaching in Portugal's stunning Algarve region</p>
+            <a href="#" class="btn">Explore Activities</a>
+        </div>
+    </section>
+
+    <!-- Golf Activities -->
+    <section class="container">
+        <h2 class="section-title">Golf Performance</h2>
+        
+        <div class="grid">
+            <!-- Championship Course -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at.jpg" alt="Championship Course">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>18 HOLES</span>
+                        <span>PAR 72</span>
+                    </div>
+                    <h3>Championship Course</h3>
+                    <p>Test your skills on our award-winning course designed by legendary golf architect.</p>
+                    <a href="#" class="btn">Book Tee Time</a>
+                </div>
+            </div>
+            
+            <!-- Floodlit Range -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at1.jpg" alt="Floodlit Range">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>50 BAYS</span>
+                        <span>TILL 11PM</span>
+                    </div>
+                    <h3>Floodlit Range</h3>
+                    <p>Practice day or night with TrackMan technology and professional coaching.</p>
+                    <a href="#" class="btn">View Range</a>
+                </div>
+            </div>
+            
+            <!-- Golf Academy -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at2.jpg" alt="Golf Academy">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>PGA PROS</span>
+                        <span>VIDEO ANALYSIS</span>
+                    </div>
+                    <h3>Performance Academy</h3>
+                    <p>Personalized coaching with cutting-edge technology to lower your scores.</p>
+                    <a href="#" class="btn">Book Assessment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Banner -->
+    <section class="highlight">
+        <h2>Algarve Golf Challenge</h2>
+        <p>Compete in our monthly tournament series with pro-level conditions and scoring.</p>
+        <a href="#" class="highlight-btn">View Tournament Schedule</a>
+    </section>
+
+    <!-- Resort Activities -->
+    <section class="container">
+        <h2 class="section-title">Resort Experiences</h2>
+        
+        <div class="grid">
+            <!-- Beach Club -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at3.jpg" alt="Beach Club">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>PRIVATE</span>
+                        <span>OCEANFRONT</span>
+                    </div>
+                    <h3>Beach Club</h3>
+                    <p>Exclusive access to our members-only beach with premium amenities.</p>
+                    <a href="#" class="btn">View Club</a>
+                </div>
+            </div>
+            
+            <!-- Wine Tasting -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at4.jpg" alt="Wine Tasting">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>PREMIUM</span>
+                        <span>LOCAL WINES</span>
+                    </div>
+                    <h3>Vineyard Experience</h3>
+                    <p>Tour local vineyards and taste award-winning Portuguese wines.</p>
+                    <a href="#" class="btn">Book Tasting</a>
+                </div>
+            </div>
+            
+            <!-- Spa -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at5.jpg" alt="Spa">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>LUXURY</span>
+                        <span>RECOVERY</span>
+                    </div>
+                    <h3>Performance Spa</h3>
+                    <p>Specialized treatments to enhance recovery and golf performance.</p>
+                    <a href="#" class="btn">View Treatments</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Activities -->
+    <section class="container">
+        <h2 class="section-title">Junior Programs</h2>
+        
+        <div class="grid">
+            <!-- Junior Golf -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at6.jpg" alt="Junior Golf">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>AGES 5-16</span>
+                        <span>FUN LEARNING</span>
+                    </div>
+                    <h3>Junior Golf Academy</h3>
+                    <p>Develop skills through games and challenges with certified junior coaches.</p>
+                    <a href="#" class="btn">Register Now</a>
+                </div>
+            </div>
+            
+            <!-- Water Park -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at7.jpg" alt="Water Park">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>FAMILY</span>
+                        <span>WATER FUN</span>
+                    </div>
+                    <h3>Resort Water Park</h3>
+                    <p>Slides, pools and splash zones for endless family entertainment.</p>
+                    <a href="#" class="btn">View Park</a>
+                </div>
+            </div>
+            
+            <!-- Kids Club -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="image/at8.jpg" alt="Kids Club">
+                </div>
+                <div class="card-content">
+                    <div class="meta">
+                        <span>AGES 3-12</span>
+                        <span>SUPERVISED</span>
+                    </div>
+                    <h3>Junior Explorers</h3>
+                    <p>Creative activities and sports while parents enjoy the course.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+</body>
+</html>

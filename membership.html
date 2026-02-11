@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership | Hole in One Golf Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {  
+            width: 1192px;  
+            margin-right: 25px;
+        } 
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #2a5c45;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #d4af37;
+            margin: 15px auto 0;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #2a5c45;
+            margin-bottom: 25px;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: #2a5c45;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2a5c45;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #1e4634;
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background-color: #d4af37;
+            color: #2a5c45;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #c19b2e;
+        }
+        
+        /* Hero Section */
+        .membership-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            background: url('image/mem.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 150px;
+        }
+        
+        .membership-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .membership-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .membership-hero h1 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .membership-hero h1:after {
+            background: #d4af37;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            background-color: #f5faf8;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        
+        /* Membership Tiers */
+        .tiers {
+            background-color: white;
+        }
+        
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tier-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tier-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tier-header {
+            background-color: #2a5c45;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .tier-header h3{
+            color: white;
+        }
+        
+        .tier-popular {
+            background-color: #d4af37;
+            color: #2a5c45;
+            font-weight: bold;
+            padding: 5px;
+            text-align: center;
+        }
+        
+        .tier-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-align: center;
+            color: #2a5c45;
+        }
+        
+        .tier-price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .tier-features {
+            padding: 20px;
+        }
+        
+        .tier-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tier-features li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .tier-features li:before {
+            content: '✓';
+            color: #2a5c45;
+            position: absolute;
+            left: 0;
+        }
+        
+        .tier-cta {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        /* How to Join */
+        .join-process {
+            background-color: #f5faf8;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            padding-left: 80px;
+        }
+        
+        .step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            width: 40px;
+            height: 40px;
+            background: #2a5c45;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-card {
+            background: #f5faf8;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+        }
+        
+        .testimonial-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        /* Member Login */
+        .member-login {
+            background-color: #2a5c45;
+            color: white;
+            text-align: center;
+        }
+        
+        .member-login h2 {
+            color: white;
+        }
+        
+        .member-login h2:after {
+            background: #d4af37;
+        }
+        
+        .login-box {
+            background: white;
+            max-width: 500px;
+            margin: 40px auto 0;
+            padding: 30px;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .step {
+                padding-left: 30px;
+                padding-top: 60px;
+            }
+            
+            .step:before {
+                top: 15px;
+                left: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .membership-hero {
+                height: 50vh;
+                min-height: 300px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+   <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>  
+    <!-- Hero Section -->
+    <section class="membership-hero">
+        <div class="membership-hero-content">
+            <h1>Become a Member</h1>
+            <p>Join our exclusive golf community and enjoy year-round privileges at Portugal's premier golf resort</p>
+            <a href="#tiers" class="btn btn-secondary">View Membership Options</a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>Membership Benefits</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">As a member of Hole in One Golf Resort, you'll enjoy exclusive access to our championship course and premium amenities designed for the discerning golfer.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-golf-ball"></i>
+                    </div>
+                    <h3>Golf Privileges</h3>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>• Unlimited golf on our championship course</li>
+                        <li>• Priority tee time reservations</li>
+                        <li>• Exclusive member tournaments</li>
+                        <li>• Complimentary range balls</li>
+                        <li>• Member-only golf events</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Resort Perks</h3>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>• 30% off accommodations</li>
+                        <li>• Complimentary room upgrades</li>
+                        <li>• Early check-in / late check-out</li>
+                        <li>• Access to member lounge</li>
+                        <li>• Discounted guest rooms</li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Exclusive Amenities</h3>
+                    <ul style="text-align: left; list-style: none; padding: 0;">
+                        <li>• 20% discount on dining & spa</li>
+                        <li>• Pro shop discounts</li>
+                        <li>• Free quarterly golf clinics</li>
+                        <li>• Reciprocal club privileges</li>
+                        <li>• VIP event invitations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="tiers" id="tiers">
+        <div class="container">
+            <h2>Membership Options</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Choose the membership level that best suits your golf lifestyle. All memberships include full access to our championship course and resort amenities.</p>
+            
+            <div class="tiers-grid">
+                <!-- Individual Membership -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <h3>Individual</h3>
+                        <p>For the solo golfer</p>
+                    </div>
+                    <div class="tier-price">
+                        €2,400 <span>/year</span>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>Unlimited golf access</li>
+                            <li>Priority tee times</li>
+                            <li>20% off accommodations</li>
+                            <li>15% discount on dining</li>
+                            <li>4 guest passes per year</li>
+                            <li>Member tournaments</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <a href="#join" class="btn">Join Now</a>
+                    </div>
+                </div>
+                
+                <!-- Family Membership -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <h3>Family</h3>
+                        <p>For golfing families</p>
+                    </div>
+                    <div class="tier-popular">
+                        MOST POPULAR
+                    </div>
+                    <div class="tier-price">
+                        €3,600 <span>/year</span>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>All Individual benefits</li>
+                            <li>Spouse & children included</li>
+                            <li>25% off accommodations</li>
+                            <li>20% discount on dining</li>
+                            <li>8 guest passes per year</li>
+                            <li>Junior golf program</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <a href="#join" class="btn">Join Now</a>
+                    </div>
+                </div>
+                
+                <!-- Corporate Membership -->
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <h3>Corporate</h3>
+                        <p>For business networking</p>
+                    </div>
+                    <div class="tier-price">
+                        €5,000 <span>/year</span>
+                    </div>
+                    <div class="tier-features">
+                        <ul>
+                            <li>All Family benefits</li>
+                            <li>4 designated members</li>
+                            <li>30% off accommodations</li>
+                            <li>Meeting room access</li>
+                            <li>12 guest passes per year</li>
+                            <li>Corporate event hosting</li>
+                        </ul>
+                    </div>
+                    <div class="tier-cta">
+                        <a href="#join" class="btn">Join Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p><strong>Initiation Fee:</strong> €1,000 (Individual) | €1,500 (Family) | €2,000 (Corporate)</p>
+                <p>Payment plans available - 12 monthly installments at 0% interest</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Join -->
+    <section class="join-process" id="join">
+        <div class="container">
+            <h2>How to Become a Member</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Joining our exclusive membership is simple and straightforward. Follow these easy steps to start enjoying your benefits.</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <h3>Submit Application</h3>
+                    <p>Complete our online membership form with your personal details and golf background. This helps us understand your needs and preferences.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Interview Process</h3>
+                    <p>Meet with our membership director for a personal interview and tour of the facilities. This is an opportunity to ask questions and see the club firsthand.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Approval & Payment</h3>
+                    <p>Upon approval, submit your initiation fee and first year's dues to activate your membership. Payment plans are available.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Welcome Experience</h3>
+                    <p>Attend your orientation and receive your membership package, including club access cards and welcome gifts.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn btn-secondary" style="margin-right: 15px;">Download Application</a>
+                <a href="#" class="btn">Apply Online Now</a>
+                <p style="margin-top: 20px;">Questions? Contact our Membership Director at <strong>membership@holeinone-resort.com</strong> or <strong>+351 282 123 457</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Members Say</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Joining Hole in One was the best golf decision I've made. The course is always in perfect condition, and the member tournaments are incredibly well organized. The staff knows us by name and makes us feel truly valued."
+                    </div>
+                    <div class="testimonial-author">- Ricardo M.</div>
+                    <div class="testimonial-meta">Individual Member since 2019</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a family, we couldn't be happier with our membership. Our kids love the junior program, and my wife enjoys the spa benefits while I'm golfing. The reciprocal privileges at other European courses are an amazing bonus."
+                    </div>
+                    <div class="testimonial-author">- Sofia & João T.</div>
+                    <div class="testimonial-meta">Family Members since 2020</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Our corporate membership has been invaluable for client entertainment. The meeting facilities are top-notch, and our clients are always impressed with the golf experience. The concierge service makes organizing events effortless."
+                    </div>
+                    <div class="testimonial-author">- TechStart Portugal</div>
+                    <div class="testimonial-meta">Corporate Member since 2018</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Login -->
+    <section class="member-login">
+        <div class="container">
+            <h2>Member Login</h2>
+            <p>Access your member account to book tee times, view statements, and manage your profile.</p>
+            
+            <div class="login-box">
+                <h3 style="color: #2a5c45; margin-top: 0;">Sign In</h3>
+                <form>
+                    <input type="text" placeholder="Member ID or Email">
+                    <input type="password" placeholder="Password">
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                <div style="margin-top: 20px; text-align: center;">
+                    <a href="#" style="color: #2a5c45;">Forgot Password?</a> | <a href="#" style="color: #2a5c45;">First Time Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+<script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+    <script>
+        // Simple animation for membership cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const tierCards = document.querySelectorAll('.tier-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            tierCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

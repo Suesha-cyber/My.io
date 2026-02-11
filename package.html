@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Golf Packages | Hole in One Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        :root {
+            --dark-green: #0d3b21;
+            --medium-green: #2a8a5c;
+            --light-green: #e8f5e9;
+            --gold: #d4af37;
+            --black: #212121;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('image/spe.jpg') center/cover no-repeat;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            color: var(--white);
+            margin-top: 150px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--dark-green);
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--dark-green);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background-color: var(--gold);
+        }
+
+        .section-intro {
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            line-height: 1.7;
+        }
+
+        /* Packages */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 6rem;
+        }
+
+        .package-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .package-header {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        .package-name {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-duration {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .package-content {
+            padding: 2rem;
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .price-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .features-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--medium-green);
+        }
+
+        .feature-list {
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            margin-bottom: 1rem;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--medium-green);
+            font-weight: bold;
+        }
+
+        .package-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .package-cta:hover {
+            background-color: var(--medium-green);
+        }
+
+        /* Detailed Package Sections */
+        .package-details {
+            margin: 6rem 0;
+        }
+
+        .detail-section {
+            margin-bottom: 4rem;
+        }
+
+        .detail-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark-green);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .detail-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background-color: var(--light-green);
+            padding: 1.5rem;
+            border-radius: 6px;
+        }
+
+        .detail-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+
+        .detail-card p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--gray);
+            padding: 4rem 2rem;
+            margin: 5rem 0;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark-green);
+        }
+
+        /* FAQ */
+        .faq-section {
+            margin: 5rem 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--dark-green);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            line-height: 1.7;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 5rem 2rem;
+            border-radius: 8px;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background-color: var(--gold);
+            color: var(--dark-green);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            grid-column: span 2;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .submit-btn:hover {
+            background-color: #e6c260;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 0.8rem;
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Golf Experiences</h1>
+            <p>Discover our exclusive golf packages designed for players who demand the best in course conditions, accommodations, and service.</p>
+            <a href="#packages" class="cta-button">View Packages</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="packages">
+            <h2 class="section-title">Our Signature Packages</h2>
+            <p class="section-intro">Each package is carefully crafted to provide an unforgettable golf vacation. From luxury accommodations to exclusive course access, we've thought of everything to make your stay exceptional.</p>
+            
+            <div class="packages-container">
+                <!-- Five Rounds Package -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">Five Rounds Experience</h3>
+                        <p class="package-duration">5 Nights / 5 Rounds</p>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-price">$1,499+</div>
+                        <p class="price-note">Price per person based on double occupancy</p>
+                        
+                        <h4 class="features-title">Package Includes:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Five nights in our luxury golf villa with daily housekeeping</li>
+                            <li class="feature-item">Guaranteed tee time on the exclusive Sea View course</li>
+                            <li class="feature-item">Daily breakfast buffet and three-course dinner</li>
+                            <li class="feature-item">Priority spa booking with 15% discount</li>
+                        </ul>
+                        
+                        <h4 class="features-title">Best For:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Serious golfers wanting maximum course time</li>
+                            <li class="feature-item">Groups looking for a complete golf vacation</li>
+                            <li class="feature-item">Players wanting to improve their game</li>
+                        </ul>
+                        
+                        <a href="#contact" class="package-cta">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Triple Tee Package -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">Triple Tee Weekend</h3>
+                        <p class="package-duration">2 Nights / 3 Rounds</p>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-price">$699+</div>
+                        <p class="price-note">Price per person based on double occupancy</p>
+                        
+                        <h4 class="features-title">Package Includes:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Two nights in deluxe resort room</li>
+                            <li class="feature-item">Three 18-hole rounds (Sea View subject to availability)</li>
+                            <li class="feature-item">Complimentary golf cart for all rounds</li>
+                            <li class="feature-item">20% discount at pro shop</li>
+                            <li class="feature-item">Daily breakfast buffet</li>
+                            <li class="feature-item">One dinner credit at resort restaurants</li>
+                            <li class="feature-item">Late checkout until 2pm</li>
+                        </ul>
+                        
+                        <h4 class="features-title">Best For:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Weekend golf getaways</li>
+                            <li class="feature-item">Small groups and couples</li>
+                            <li class="feature-item">Players wanting variety in courses</li>
+                        </ul>
+                        
+                        <a href="#contact" class="package-cta">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Getaway Break -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3 class="package-name">Executive Getaway</h3>
+                        <p class="package-duration">1 Night</p>
+                    </div>
+                    <div class="package-content">
+                        <div class="package-price">$299+</div>
+                        <p class="price-note">Price per person based on double occupancy</p>
+                        
+                        <h4 class="features-title">Package Includes:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Overnight stay in executive room</li>
+                            <li class="feature-item">Full breakfast buffet</li>
+                            <li class="feature-item">Three-course dinner at resort restaurants</li>
+                            <li class="feature-item">Complimentary premium club rental</li>
+                            <li class="feature-item">Access to courses (green fees apply)</li>
+                            <li class="feature-item">Spa access with 10% discount</li>
+                            <li class="feature-item">Flexible check-in/out options</li>
+                        </ul>
+                        
+                        <h4 class="features-title">Best For:</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">Quick golf escapes</li>
+                            <li class="feature-item">Business travelers</li>
+                            <li class="feature-item">Special occasion celebrations</li>
+                        </ul>
+                        
+                        <a href="#contact" class="package-cta">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Package Information -->
+        <section class="package-details">
+            <h2 class="section-title">Package Details</h2>
+            
+            <div class="detail-section">
+                <h3 class="detail-title">Accommodations</h3>
+                <div class="detail-content">
+                    <div class="detail-card">
+                        <h4>Five Rounds Package</h4>
+                        <p>Luxury villa with private balcony overlooking the 18th hole. King bed or two queen beds available. Includes daily turndown service, premium linens, and golf course views.</p>
+                        <p><strong>Room Size:</strong> 650 sq ft</p>
+                        <p><strong>Amenities:</strong> Marble bathroom, smart TV, Nespresso machine, minibar</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Triple Tee Package</h4>
+                        <p>Deluxe resort room with golf course or garden view. King bed or two double beds available. Includes daily housekeeping and evening turndown service.</p>
+                        <p><strong>Room Size:</strong> 450 sq ft</p>
+                        <p><strong>Amenities:</strong> Premium bedding, work desk, smart TV, coffee maker</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Executive Getaway</h4>
+                        <p>Executive room with enhanced amenities and services. King bed only. Includes welcome drink and fruit basket upon arrival.</p>
+                        <p><strong>Room Size:</strong> 500 sq ft</p>
+                        <p><strong>Amenities:</strong> Upgraded bathroom products, robe and slippers, premium channels</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-title">Dining Options</h3>
+                <div class="detail-content">
+                    <div class="detail-card">
+                        <h4>Five Rounds Package</h4>
+                        <p><strong>Breakfast:</strong> Full buffet at The Fairway Restaurant (6:30am-11am)</p>
+                        <p><strong>Dinner:</strong> Three-course meal at any resort restaurant (up to $75 credit per person)</p>
+                        <p><strong>Exclusive:</strong> One private dining experience at the Clubhouse (reservation required)</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Triple Tee Package</h4>
+                        <p><strong>Breakfast:</strong> Buffet at The Fairway Restaurant (6:30am-11am)</p>
+                        <p><strong>Dinner:</strong> $50 credit per person at any resort restaurant</p>
+                        <p><strong>Option:</strong> Upgrade to all-inclusive beverage package for $75/person</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Executive Getaway</h4>
+                        <p><strong>Breakfast:</strong> Full buffet at The Fairway Restaurant</p>
+                        <p><strong>Dinner:</strong> Three-course meal at The Greens Restaurant</p>
+                        <p><strong>Option:</strong> Room service available 24/7</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-title">Golf Course Access</h3>
+                <div class="detail-content">
+                    <div class="detail-card">
+                        <h4>Five Rounds Package</h4>
+                        <p><strong>Courses:</strong> Unlimited access to all 3 championship courses</p>
+                        <p><strong>Tee Times:</strong> Priority booking 90 days in advance</p>
+                        <p><strong>Sea View:</strong> One guaranteed round with preferred morning tee time</p>
+                        <p><strong>Practice:</strong> Unlimited range balls and short game area access</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Triple Tee Package</h4>
+                        <p><strong>Courses:</strong> Access to all courses (Sea View subject to availability)</p>
+                        <p><strong>Tee Times:</strong> Booking available 60 days in advance</p>
+                        <p><strong>Practice:</strong> Complimentary range balls (one bucket per day)</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Executive Getaway</h4>
+                        <p><strong>Courses:</strong> Access to all courses except Sea View (green fees apply)</p>
+                        <p><strong>Tee Times:</strong> Subject to availability at check-in</p>
+                        <p><strong>Club Rental:</strong> Premium set included (TaylorMade or Callaway)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="testimonials-container">
+                <h2 class="section-title">Guest Experiences</h2>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The Five Rounds package exceeded all expectations. The villa was stunning, the courses were in perfect condition, and the staff went above and beyond to make our group feel special. We've already booked for next year!"</p>
+                    <p class="testimonial-author">- Michael T., 12-handicap</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Perfect weekend getaway with the Triple Tee package. Loved having the cart included - made getting around the courses so easy. The Sea View course was challenging but fair, and the views were incredible."</p>
+                    <p class="testimonial-author">- Sarah K., Weekend Golfer</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a business traveler, the Executive Getaway was ideal. I could squeeze in 18 holes after meetings, enjoy a fantastic dinner, and relax in a comfortable room. The club rental saved me from traveling with my set."</p>
+                    <p class="testimonial-author">- David R., Corporate Client</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">What is the cancellation policy? <span>+</span></div>
+                <div class="faq-answer">
+                    <p>We offer flexible cancellation policies for all packages:</p>
+                    <ul>
+                        <li>Cancellations made 30+ days prior: Full refund</li>
+                        <li>14-29 days prior: 50% refund</li>
+                        <li>7-13 days prior: 25% refund</li>
+                        <li>Less than 7 days: No refund, but may reschedule within 6 months</li>
+                    </ul>
+                    <p>Special cancellation policies may apply during peak seasons.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Can I customize my package? <span>+</span></div>
+                <div class="faq-answer">
+                    <p>Absolutely! Our packages can be customized in several ways:</p>
+                    <ul>
+                        <li>Upgrade room categories</li>
+                        <li>Add additional rounds of golf</li>
+                        <li>Include spa treatments</li>
+                        <li>Arrange private instruction</li>
+                        <li>Add dining experiences</li>
+                    </ul>
+                    <p>Contact our concierge team to discuss customization options.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What's included in the green fees? <span>+</span></div>
+                <div class="faq-answer">
+                    <p>All included rounds in our packages cover:</p>
+                    <ul>
+                        <li>18 holes of golf</li>
+                        <li>Cart fees (where applicable)</li>
+                        <li>Range balls before round</li>
+                        <li>Course guide and yardage book</li>
+                        <li>On-course beverage (one per player)</li>
+                    </ul>
+                    <p>Gratuities for caddies (where applicable) are not included.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">What is the dress code? <span>+</span></div>
+                <div class="faq-answer">
+                    <p>We maintain a traditional golf dress code:</p>
+                    <ul>
+                        <li><strong>On Course:</strong> Collared shirts, tailored shorts or slacks, golf shoes</li>
+                        <li><strong>Clubhouse:</strong> Smart casual attire</li>
+                        <li><strong>Evening Dining:</strong> Jacket preferred (not required) in signature restaurants</li>
+                    </ul>
+                    <p>Denim, t-shirts, and athletic wear are not permitted on the courses or in dining areas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+            <div class="contact-container">
+                <h2 class="contact-title">Request More Information</h2>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="package">Package Interest</label>
+                        <select id="package" required>
+                            <option value="">Select a package</option>
+                            <option value="five-rounds">Five Rounds Experience</option>
+                            <option value="triple-tee">Triple Tee Weekend</option>
+                            <option value="getaway">Executive Getaway</option>
+                            <option value="custom">Custom Package</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="dates">Preferred Dates (or approximate timeframe)</label>
+                        <input type="text" id="dates" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="message">Special Requests or Questions</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+    <script>
+        // Simple FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isExpanded = answer.style.display === 'block';
+                
+                // Toggle the answer display
+                answer.style.display = isExpanded ? 'none' : 'block';
+                
+                // Update the toggle icon
+                const toggleIcon = question.querySelector('span');
+                toggleIcon.textContent = isExpanded ? '+' : '-';
+            });
+        });
+    </script>
+</body>
+</html>

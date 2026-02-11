@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hole in One Golf Resort</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>   
+    body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: #ffffff;
+            overflow-x: hidden;
+        } 
+        header {  
+            width: 1192px;
+            margin-right: 25px;
+        }    
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            position: relative;
+            margin-top: 140px;
+            overflow: hidden;
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        .logo-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .logo-container img {
+            width: 250px;
+        }
+        .logo-container h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #2d174c;
+        }
+        .logo-container p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d174c;
+        }
+
+         .featured-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+        }
+        .featured-item {
+            flex: 1;
+            min-width: 50%;
+            position: relative;
+        }
+        .featured-item img {
+            width: 100%;
+            height: 750px;
+            display: block;
+        }       
+        .featured-text {
+            position: absolute;
+            bottom: 10%;
+            left: 5%;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .featured-btn {
+            position: absolute;
+            bottom: 5%;
+            left: 5%;
+            padding: 10px 20px;
+            background: white;
+            color: black;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 0;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 80%;
+        }
+        h1 { font-size: 4rem; margin-bottom: 10px; font-weight: 700; }
+        p { font-size: 1.2rem; opacity: 0.9; }
+        .btn {
+            padding: 14px 28px;
+            background: #f39c12;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+            font-size: 1rem;
+            margin-top: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .btn:hover { background: #e67e22; transform: scale(1.1); }
+
+        .whole {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        .expand {
+            display: flex;
+            gap: 15px;
+            max-width: 1250px;
+            width: 100%;
+        }
+        .card {
+            flex: 1;
+            height: 300px;
+            width: 80px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: flex 0.4s ease-in-out;
+        }
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease-in-out;
+        }
+        .card:hover {
+            flex: 3;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Golf Services Section */
+        .golf-services {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .services-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #2d174c;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.05);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #2d174c;
+        }
+        
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .service-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #f39c12;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .service-btn:hover {
+            background: #e67e22;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+  <header>
+        <div class="top-nav">
+            <div class="right-links">
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="sign.html">Sign In</a>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <div class="logo"><img src="image/Logo.jpg" alt="Hole in One Logo"></div>
+            <nav>
+                <div class="nav-item">
+                    <a href="Home.html">Home</a>
+                       <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <a href="accomodation.html">Accommodation</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="nav-item">
+                    <a href="activities.html">Activities</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="book.html">Book Now</a>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-container">
+                            <div class="dropdown-column">
+                                <a href="gallery.html">Gallery</a>
+                                <a href="Facilities & Services.html">Facilities & Services</a>
+                                
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="pro shop.html">Pro Shop</a>
+                                <a href="help.html">Help</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="Events & Corporate.html">Events & Corporate</a>
+                                <a href="about.html">About</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="package.html">Package</a>
+                                <a href="course.html">Course</a>
+                            </div>
+                            <div class="dropdown-column">
+                                <a href="membership.html">Membership</a>
+                                <a href="Golf & Stay.html">Golf & Stay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="nav-icons">
+                <div class="search-box">
+                    <span>&#128269;</span>
+                    <input type="text" placeholder="Search">
+                </div>
+                <span>&#9825;</span>
+                <span>&#128722;</span>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="image/vd2.mp4" type="video/mp4">
+            <!-- Fallback image if video doesn't load -->
+            <img src="image/glg.jpg" alt="Golf Course">
+        </video>
+        
+        <div class="hero-content">
+            <h1>Elevate Your Golf Experience</h1>
+            <p>Luxury golf courses and premium resort accommodations.</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+    </section>
+   <div class="logo-container">
+        <h1 class="typewriter">HOLE IN ONE</h1>
+        <p>"PLAY LIKE A PRO, SCORE LIKE A LEGEND."</p>
+    </div>
+
+   <div class="whole">
+    <div class="expand">
+        <div class="card"><img src="image/glg1.jpg" alt="Golf 1"></div>
+        <div class="card"><img src="image/glg4.jpg" alt="Golf 1"></div>
+        <div class="card"><img src="image/glg5.jpg" alt="Golf 1"></div>
+        <div class="card"><img src="image/glg2.jpg" alt="Golf 1"></div>
+    </div>
+    </div>
+    
+
+    <section class="featured-section">
+        <div class="featured-item">
+            <img src="image/acc1.png" alt="Golf Shoes">
+            <div class="featured-text">Accomodation<br> Luxury Standard</div>
+            <a href="accomodation.html" class="featured-btn">See More</a>
+        </div>
+        <div class="featured-item">
+            <img src="image/ps1.png" alt="Golf Outfit">
+            <div class="featured-text">Pro Shop <br> Luxury Golf Stuffs</div>
+            <a href="pro shop.html" class="featured-btn">See More</a>
+        </div>
+        <div class="featured-item">
+            <img src="image/gl.jpg" alt="Golf Outfit">
+            <div class="featured-text">Gallery <br> Memorable Moments</div>
+            <a href="gallery.html" class="featured-btn">See More</a>
+        </div>
+        <div class="featured-item">
+            <img src="image/se.jpg" alt="Golf Outfit">
+            <div class="featured-text">Facilities & Services <br> Luxury Golf Facilities</div>
+            <a href="Facilities & Services.html" class="featured-btn">See More</a>
+        </div>
+    </section>
+
+        <!-- New Golf Services Section -->
+    <section class="golf-services">
+        <div class="services-container">
+            <h2 class="services-title">Premium Golf Services</h2>
+            
+            <div class="services-grid">
+                <!-- Floodlit Driving Range -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="image/fd.jpg" alt="Floodlit Driving Range">
+                    </div>
+                    <div class="service-content">
+                        <h3>Floodlit Driving Range</h3>
+                        <p>Practice day or night at our state-of-the-art floodlit driving range with 50 bays.</p>
+                        <a href="Facilities & Services.html" class="service-btn">Book Range Time</a>
+                    </div>
+                </div>
+                
+                <!-- Golf Lessons -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="image/gs.jpg" alt="Golf Lessons">
+                    </div>
+                    <div class="service-content">
+                        <h3>Golf Lessons</h3>
+                        <p>Improve your game with PGA professionals offering personalized instruction.</p>
+                        <a href="Facilities & Services.html" class="service-btn">Book Lessons</a>
+                    </div>
+                </div>
+                
+                <!-- Digital Coaching -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="image/dc.jpg" alt="Digital Coaching">
+                    </div>
+                    <div class="service-content">
+                        <h3>Digital Coaching</h3>
+                        <p>Advanced swing analysis with TrackMan technology and video feedback.</p>
+                        <a href="Facilities & Services.html" class="service-btn">Try Digital Coaching</a>
+                    </div>
+                </div>
+                
+                <!-- Caddie Service -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="image/gc.jpg" alt="Caddie Service">
+                    </div>
+                    <div class="service-content">
+                        <h3>Caddie Service</h3>
+                        <p>Professional caddies to enhance your course strategy and experience.</p>
+                        <a href="Facilities & Services.html" class="service-btn">Request Caddie</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <a href="#">Gift Cards</a>
+                <a href="#">Find a Store</a>
+                <a href="#">Membership</a>
+                <a href="#">Site Feedback</a>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <a href="#">Get Help</a>
+                <a href="#">Order Status</a>
+                <a href="#">Shipping & Delivery</a>
+                <a href="#">Returns</a>
+                <a href="#">Payment Options</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h3>Promotions</h3>
+                <a href="#">Student</a>
+                <a href="#">Military</a>
+                <a href="#">Teachers</a>
+                <a href="#">Birthday Discounts</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Hole in One, Inc. All Rights Reserved | Terms of Use | Privacy Policy
+        </div>
+    </footer>
+    <script>
+    // Scroll hide/show functionality
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    const scrollThreshold = 100; // How far to scroll before hiding
+    
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;        
+        if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+            // Scrolling DOWN past threshold - hide header
+            header.classList.add('header-hidden');
+        } else if (currentScroll < lastScroll) {
+            // Scrolling UP - show header
+            header.classList.remove('header-hidden');
+        }
+        
+        lastScroll = currentScroll;
+    });
+</script>
+
+</body>
+</html>
